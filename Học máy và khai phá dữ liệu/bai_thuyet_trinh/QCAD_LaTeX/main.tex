@@ -1,0 +1,447 @@
+% !TEX program = xelatex
+% Biên dịch hai lần bằng XeLaTeX để TikZ định vị chính xác các thành phần.
+\documentclass[aspectratio=169]{beamer}
+\usepackage{fontspec}
+\usepackage{tikz}
+\setsansfont{Times New Roman}
+\setmainfont{Times New Roman}
+\setbeamertemplate{navigation symbols}{}
+\setbeameroption{hide notes}
+% Đổi thành show notes để in lời trình bày sau từng slide.
+\title{Phát hiện bất thường theo ngữ cảnh có thể giải thích bằng rừng hồi quy phân vị}
+\author{Zhong Li và Matthijs van Leeuwen}
+\definecolor{qcad262324}{HTML}{262324}
+\definecolor{qcad625E60}{HTML}{625E60}
+\definecolor{qcad86131D}{HTML}{86131D}
+\definecolor{qcad9C1621}{HTML}{9C1621}
+\definecolor{qcadB61924}{HTML}{B61924}
+\definecolor{qcadC8BFC0}{HTML}{C8BFC0}
+\definecolor{qcadF8E9EB}{HTML}{F8E9EB}
+\definecolor{qcadFAFAF9}{HTML}{FAFAF9}
+\definecolor{qcadFFFFFF}{HTML}{FFFFFF}
+\definecolor{qcadGroupBlue}{HTML}{132A59}
+\definecolor{qcadGroupOrange}{HTML}{F88C12}
+
+\begin{document}
+
+% Slide 1
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadB61924] (0.00,0.00) rectangle (11.00,450.00);
+\fill[qcadB61924] (11.00,118.00) rectangle (800.00,120.00);
+\node[anchor=north west,inner sep=0pt] at (525.00,310.00) {\includegraphics[width=46.000mm,height=28.000mm]{figures/bia-nen.png}};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (400.00,50.44) {\fontsize{3.398mm}{4.012mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (400.00,86.90) {\fontsize{2.800mm}{3.303mm}\selectfont PHÁT HIỆN BẤT THƯỜNG TRÊN DỮ LIỆU BẢNG};
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (400.00,163.10) {\fontsize{5.200mm}{6.135mm}\selectfont \bfseries QCAD};
+\node[anchor=base,inner sep=0pt,text=qcad86131D] at (400,216) {%
+  \resizebox{146mm}{!}{\bfseries Phát hiện bất thường theo ngữ cảnh có thể giải thích bằng rừng hồi quy phân vị}};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (400,257) {\fontsize{3.6mm}{4.25mm}\selectfont Tác giả bài báo: Zhong Li và Matthijs van Leeuwen};
+\node[anchor=base west,inner sep=0pt,text=qcadGroupBlue] at (286,288) {\fontsize{4mm}{4.7mm}\selectfont \textbf{GIẢNG VIÊN:} Trần Trọng Hiếu};
+\node[anchor=base west,inner sep=0pt,text=qcadGroupBlue] at (286,322) {\fontsize{4mm}{4.7mm}\selectfont\bfseries THÀNH VIÊN NHÓM:};
+\foreach \numberLabel/\rowY/\memberName in {
+  1/347/Nguyễn Phúc Lợi,
+  2/377/Trần Tùng Lâm,
+  3/407/Hoàng Thanh Tùng
+} {
+  \node[circle,fill=qcadGroupOrange,text=white,minimum size=4.5mm,inner sep=0pt,font=\bfseries] at (297,\rowY) {\numberLabel};
+  \node[anchor=west,inner sep=0pt,text=qcadGroupBlue] at (317,\rowY) {\fontsize{4mm}{4.7mm}\selectfont \memberName};
+}
+\end{scope}
+\end{tikzpicture}
+\note{Bài báo giải quyết hai câu hỏi. Thứ nhất, làm sao phát hiện một quan sát bất thường khi mức độ bất thường phụ thuộc vào ngữ cảnh? Thứ hai, sau khi phát hiện, làm sao biết biến nào khiến quan sát đó bị xếp hạng cao?}
+\end{frame}
+
+% Slide 2
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries I. Đặt vấn đề};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Bất thường theo ngữ cảnh là gì?};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 2/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Hình 1(a)–(b), trang 2};
+\node[anchor=north west,inner sep=0pt] at (42.00,80.00) {\includegraphics[width=143.200mm,height=39.200mm]{figures/hinh-1ab.png}};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (39.00,306.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries (a) So với toàn bộ mẫu};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (39.00,337.00) {\fontsize{4.000mm}{4.718mm}\selectfont B nằm xa đám đông vì người này vừa cao};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (39.00,360.59) {\fontsize{4.000mm}{4.718mm}\selectfont vừa nặng.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (410.00,306.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries (b) So với người cùng chiều cao};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (410.00,337.00) {\fontsize{4.000mm}{4.718mm}\selectfont Ở chiều cao của B, cân nặng của người này};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (410.00,360.59) {\fontsize{4.000mm}{4.718mm}\selectfont vẫn phổ biến.};
+\end{scope}
+\end{tikzpicture}
+\note{Nếu mục tiêu là tìm cân nặng bất thường, ta cần hỏi cân nặng này có hiếm ở chiều cao đang xét hay không. Vì vậy, chiều cao giúp xác định đối tượng để so sánh, còn cân nặng là giá trị được chấm điểm.}
+\end{frame}
+
+% Slide 3
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries I. Đặt vấn đề};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Vì sao độ lệch khỏi trung bình chưa đủ?};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 3/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Mục 1 và 2.2};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (38.00,104.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Khoảng cách và mật độ};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,135.00) {\fontsize{4.000mm}{4.718mm}\selectfont Các phương pháp này đánh giá vị trí của};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,158.59) {\fontsize{4.000mm}{4.718mm}\selectfont quan sát trong toàn bộ dữ liệu.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (416.00,104.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Hồi quy theo trung bình};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (416.00,135.00) {\fontsize{4.000mm}{4.718mm}\selectfont Một số phương pháp chấm điểm theo độ};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (416.00,158.59) {\fontsize{4.000mm}{4.718mm}\selectfont lệch giữa giá trị thực và trung bình dự};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (416.00,182.18) {\fontsize{4.000mm}{4.718mm}\selectfont đoán.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (38.00,217.00) rectangle (762.00,319.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (52.00,248.70) {\fontsize{4.400mm}{5.192mm}\selectfont \bfseries Cùng cao hơn dự đoán 10 kg};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (52.00,281.15) {\fontsize{3.800mm}{4.483mm}\selectfont Mức lệch này có thể hiếm ở nhóm có cân nặng tập trung, nhưng thường gặp ở nhóm có};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (52.00,303.57) {\fontsize{3.800mm}{4.483mm}\selectfont cân nặng phân tán.};
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (38.00,364.85) {\fontsize{4.200mm}{4.955mm}\selectfont \bfseries QCAD hỏi: Giá trị này hiếm đến mức nào trong nhóm cùng ngữ cảnh?};
+\end{scope}
+\end{tikzpicture}
+\note{Giả sử hai người đều nặng hơn mức trung bình dự đoán 10 kg. Nếu nhóm tham chiếu của người thứ nhất có cân nặng rất tập trung, còn nhóm của người thứ hai phân tán rộng, thì cùng một mức lệch 10 kg có thể mang ý nghĩa khác nhau. Đây là lý do tác giả chuyển từ dự đoán trung bình sang ước lượng các phân vị.}
+\end{frame}
+
+% Slide 4
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries II. Phương pháp QCAD};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Quy trình phát hiện và giải thích của QCAD};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 4/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Hình 2 và Thuật toán 1, mục 4–5};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (34.00,83.00) rectangle (74.00,125.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (54.00,109.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries 1};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (90.00,99.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Nhóm tham chiếu};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (90.00,124.30) {\fontsize{3.600mm}{4.247mm}\selectfont Chọn k quan sát gần nhất theo các biến ngữ cảnh.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (34.00,160.00) rectangle (74.00,202.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (54.00,186.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries 2};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (90.00,176.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Ước lượng phân vị};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (90.00,201.30) {\fontsize{3.600mm}{4.247mm}\selectfont Huấn luyện một rừng hồi quy phân vị (QRF) cho từng biến hành vi.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (34.00,237.00) rectangle (74.00,279.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (54.00,263.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries 3};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (90.00,253.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Tính điểm};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (90.00,278.30) {\fontsize{3.600mm}{4.247mm}\selectfont Chấm điểm từng biến hành vi rồi cộng các điểm thành phần.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (34.00,314.00) rectangle (74.00,356.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (54.00,340.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries 4};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (90.00,330.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Xếp hạng và giải thích};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (90.00,355.30) {\fontsize{3.600mm}{4.247mm}\selectfont Xếp theo điểm tổng. Xem nhóm tham chiếu, điểm từng biến và beanplot.};
+\end{scope}
+\end{tikzpicture}
+\note{Mỗi quan sát có một nhóm tham chiếu riêng. Chẳng hạn, trong dữ liệu bóng đá, nhóm này được chọn theo vị trí, tuổi và thời lượng thi đấu. Sau đó QCAD dùng nhóm đó để đánh giá lần lượt số bàn thắng và số kiến tạo của cầu thủ đang xét.}
+\end{frame}
+
+% Slide 5
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries II. Phương pháp QCAD};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Rừng hồi quy phân vị ước lượng gì?};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 5/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Hình 1(c), trang 2 và mục 5.1};
+\node[anchor=north west,inner sep=0pt] at (32.00,133.00) {\includegraphics[width=76.200mm,height=39.800mm]{figures/hinh-1c.png}};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (441.00,104.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Đầu vào};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (441.00,135.00) {\fontsize{4.000mm}{4.718mm}\selectfont Chiều cao của người đang xét.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (441.00,204.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Đầu ra};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (441.00,235.00) {\fontsize{4.000mm}{4.718mm}\selectfont Các phân vị cân nặng ứng với chiều};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (441.00,258.59) {\fontsize{4.000mm}{4.718mm}\selectfont cao đó, chẳng hạn P\textsubscript{10}, P\textsubscript{50} và P\textsubscript{90}.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (30.00,335.00) rectangle (770.00,397.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (46.00,361.30) {\fontsize{3.600mm}{4.247mm}\selectfont Tại một chiều cao cố định, đọc các đường phân vị theo chiều dọc. P\textsubscript{50} là trung vị cân nặng tại};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (46.00,382.53) {\fontsize{3.600mm}{4.247mm}\selectfont chiều cao đó.};
+\end{scope}
+\end{tikzpicture}
+\note{Với một chiều cao cụ thể, rừng hồi quy dùng các quan sát huấn luyện rơi vào cùng lá với điểm cần dự đoán qua nhiều cây để ước lượng phân phối cân nặng. Từ phân phối đó, ta lấy được trung vị và các phân vị ở nhiều mức. Khi chiều cao đầu vào thay đổi, các mốc phân vị cũng có thể thay đổi.}
+\end{frame}
+
+% Slide 6
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries II. Phương pháp QCAD};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Từ khoảng phân vị đến điểm bất thường};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 6/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Mục 5.1, phương trình (3)–(4)};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (36.00,94.00) {\fontsize{4.000mm}{4.718mm}\selectfont Tìm hai bách phân vị liên tiếp chứa giá trị quan sát. Mỗi khoảng như vậy mang khoảng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (36.00,117.59) {\fontsize{4.000mm}{4.718mm}\selectfont 1\% xác suất.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (37.00,150.00) rectangle (387.00,270.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (212.00,183.25) {\fontsize{5.000mm}{5.900mm}\selectfont \bfseries P\textsubscript{49} – P\textsubscript{50}};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (212.00,217.30) {\fontsize{3.600mm}{4.247mm}\selectfont Ví dụ: khoảng rộng 0,5 kg.};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (212.00,238.53) {\fontsize{3.600mm}{4.247mm}\selectfont Cân nặng tập trung hơn.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (414.00,150.00) rectangle (764.00,270.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (589.00,183.25) {\fontsize{5.000mm}{5.900mm}\selectfont \bfseries P\textsubscript{98} – P\textsubscript{99}};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (589.00,217.30) {\fontsize{3.600mm}{4.247mm}\selectfont Ví dụ: khoảng rộng 3 kg.};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (589.00,238.53) {\fontsize{3.600mm}{4.247mm}\selectfont Cân nặng thưa hơn.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (38.00,312.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Cùng xác suất, khoảng rộng hơn nhận điểm cao hơn.};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,358.00) {\fontsize{4.000mm}{4.718mm}\selectfont Nếu giá trị nằm ngoài phạm vi phân vị ước lượng, điểm còn tăng theo mức vượt biên.};
+\end{scope}
+\end{tikzpicture}
+\note{Ví dụ minh họa, nếu khoảng \(P_{49}\) đến \(P_{50}\) rộng 0,5 kg, còn khoảng \(P_{98}\) đến \(P_{99}\) rộng 3 kg, thì cùng khoảng 1\% xác suất được trải trên một vùng rộng hơn ở khoảng thứ hai. Giá trị rơi vào khoảng 3 kg vì vậy nhận điểm cao hơn. Đây là cách QCAD chuyển thông tin về phân phối thành điểm bất thường.}
+\end{frame}
+
+% Slide 7
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries II. Phương pháp QCAD};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Tính điểm tổng khi có nhiều biến hành vi};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 7/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Mục 5.1, phương trình (5) và Thuật toán 1};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (38.00,105.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries 1. Chuẩn hóa};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,136.00) {\fontsize{4.000mm}{4.718mm}\selectfont Đưa từng biến hành vi về [0, 1] để so};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,159.59) {\fontsize{4.000mm}{4.718mm}\selectfont sánh được độ rộng các khoảng.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (413.00,105.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries 2. Đặt trần điểm};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (413.00,136.00) {\fontsize{4.000mm}{4.718mm}\selectfont Giới hạn điểm từng biến để một giá trị cực};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (413.00,159.59) {\fontsize{4.000mm}{4.718mm}\selectfont đoan không chi phối thứ hạng.};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (38.00,230.00) rectangle (763.00,305.00);
+\node[anchor=base,inner sep=0pt,text=qcad86131D] at (400.50,270.55) {\fontsize{4.600mm}{5.427mm}\selectfont \bfseries Điểm tổng = tổng các điểm thành phần sau khi đặt trần};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,357.15) {\fontsize{3.800mm}{4.483mm}\selectfont 3. Xếp các quan sát theo điểm tổng giảm dần. Biến có điểm thành phần lớn nhất đóng góp};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,379.57) {\fontsize{3.800mm}{4.483mm}\selectfont nhiều nhất vào thứ hạng của quan sát.};
+\end{scope}
+\end{tikzpicture}
+\note{Mức trần giúp hạn chế trường hợp một biến lệch cực mạnh chi phối toàn bộ thứ hạng. Vì điểm tổng được tính bằng phép cộng, ta cũng có thể đọc ngược lại từng thành phần để biết quan sát được xếp hạng cao chủ yếu do biến nào.}
+\end{frame}
+
+% Slide 8
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries II. Phương pháp QCAD};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Giải thích kết quả bằng beanplot};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 8/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Hình 4, trang 14 và mục 5.2};
+\node[anchor=north west,inner sep=0pt] at (31.00,114.00) {\includegraphics[width=72.000mm,height=52.400mm]{figures/hinh-4.png}};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (420.00,97.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries So với ai?};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (420.00,128.00) {\fontsize{4.000mm}{4.718mm}\selectfont Nhóm tham chiếu gồm các quan sát có};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (420.00,151.59) {\fontsize{4.000mm}{4.718mm}\selectfont ngữ cảnh tương tự.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (420.00,195.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Do biến nào?};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (420.00,226.00) {\fontsize{4.000mm}{4.718mm}\selectfont Đọc điểm thành phần để tìm biến đóng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (420.00,249.59) {\fontsize{4.000mm}{4.718mm}\selectfont góp nhiều nhất.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (420.00,293.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Giá trị nằm ở đâu?};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (420.00,324.00) {\fontsize{4.000mm}{4.718mm}\selectfont Vạch đen là giá trị thực. Trong hình, vạch};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (420.00,347.59) {\fontsize{4.000mm}{4.718mm}\selectfont nằm dưới hộp tứ phân vị, ở vùng đỏ hẹp.};
+\end{scope}
+\end{tikzpicture}
+\note{Khi đọc biểu đồ, trước tiên nhìn vạch đen, đó là giá trị thực tế. Sau đó xem vạch nằm ở vùng tập trung hay vùng thưa của phân phối. Điểm thành phần cho biết biến đó đóng góp bao nhiêu, còn biểu đồ cho biết giá trị lệch về phía cao hay thấp.}
+\end{frame}
+
+% Slide 9
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries III. Thực nghiệm và ứng dụng};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Thiết kế thực nghiệm};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 9/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Mục 6.1–6.3};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (30.00,87.00) rectangle (262.00,195.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (146.00,120.25) {\fontsize{5.000mm}{5.900mm}\selectfont \bfseries 10};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (146.00,154.30) {\fontsize{3.600mm}{4.247mm}\selectfont bộ dữ liệu tổng hợp};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (284.00,87.00) rectangle (516.00,195.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (400.00,120.25) {\fontsize{5.000mm}{5.900mm}\selectfont \bfseries 20};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (400.00,154.30) {\fontsize{3.600mm}{4.247mm}\selectfont bộ dữ liệu thực};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (538.00,87.00) rectangle (770.00,195.00);
+\node[anchor=base,inner sep=0pt,text=qcadB61924] at (654.00,120.25) {\fontsize{5.000mm}{5.900mm}\selectfont \bfseries 8};
+\node[anchor=base,inner sep=0pt,text=qcad262324] at (654.00,154.30) {\fontsize{3.600mm}{4.247mm}\selectfont phương pháp đối chứng};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (37.00,238.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Phương pháp đối chứng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (37.00,269.00) {\fontsize{4.000mm}{4.718mm}\selectfont Gồm CAD, ROCOD, Isolation Forest và};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (37.00,292.59) {\fontsize{4.000mm}{4.718mm}\selectfont LOF.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (418.00,238.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Chỉ số đánh giá};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (418.00,269.00) {\fontsize{4.000mm}{4.718mm}\selectfont PRC AUC, ROC AUC và Precision@n};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (418.00,292.59) {\fontsize{4.000mm}{4.718mm}\selectfont (độ chính xác trong n vị trí đầu).};
+\fill[qcadF8E9EB,rounded corners=1.4mm] (30.00,336.00) rectangle (770.00,397.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (46.00,362.30) {\fontsize{3.600mm}{4.247mm}\selectfont Tác giả chèn các điểm bất thường có chủ đích để tạo nhãn đối chiếu cho việc đánh giá thứ hạng.};
+\end{scope}
+\end{tikzpicture}
+\note{Hiệu quả được đánh giá qua khả năng đưa các điểm bất thường lên đầu bảng xếp hạng. Chẳng hạn, Precision@n cho biết trong n quan sát có điểm cao nhất, bao nhiêu phần trăm là những điểm được gắn nhãn bất thường trong thí nghiệm.}
+\end{frame}
+
+% Slide 10
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries III. Thực nghiệm và ứng dụng};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Kết quả thực nghiệm};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 10/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Bảng 5–7, mục 6.3};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (36.00,99.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Khả năng đưa điểm bất thường lên đầu bảng xếp hạng};
+\fill[qcad262324] (36.00,122.00) rectangle (765.00,123.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,145.30) {\fontsize{3.600mm}{4.247mm}\selectfont \bfseries Phạm vi đánh giá};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (389.00,145.30) {\fontsize{3.600mm}{4.247mm}\selectfont \bfseries Kết quả của QCAD};
+\fill[qcad262324] (36.00,160.00) rectangle (765.00,161.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,183.30) {\fontsize{3.600mm}{4.247mm}\selectfont Tổng hợp · PRC AUC và ROC AUC};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (389.00,183.30) {\fontsize{3.600mm}{4.247mm}\selectfont Tốt nhất hoặc đồng hạng nhất trên 9/10 bộ};
+\fill[qcad262324] (36.00,214.00) rectangle (765.00,215.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,237.30) {\fontsize{3.600mm}{4.247mm}\selectfont Tổng hợp · Precision@n};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (389.00,237.30) {\fontsize{3.600mm}{4.247mm}\selectfont Tốt nhất hoặc đồng hạng nhất trên 10/10 bộ};
+\fill[qcad262324] (36.00,268.00) rectangle (765.00,269.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,291.30) {\fontsize{3.600mm}{4.247mm}\selectfont Dữ liệu thực · cả ba chỉ số};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (389.00,291.30) {\fontsize{3.600mm}{4.247mm}\selectfont Nhìn chung có thứ hạng tốt hơn các phương pháp};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (389.00,312.53) {\fontsize{3.600mm}{4.247mm}\selectfont đối chứng.};
+\fill[qcad262324] (36.00,333.00) rectangle (765.00,334.00);
+\fill[qcadF8E9EB,rounded corners=1.4mm] (30.00,345.00) rectangle (770.00,401.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (46.00,371.30) {\fontsize{3.600mm}{4.247mm}\selectfont Trên dữ liệu thực, nhãn dùng để đánh giá vẫn đến từ các điểm bất thường được chèn vào.};
+\end{scope}
+\end{tikzpicture}
+\note{Kết quả nổi bật nhất là Precision@n trên dữ liệu tổng hợp. Trong thiết lập của bài, các điểm do QCAD xếp lên đầu thường trùng với những điểm bất thường đã được chèn. Khi đọc kết quả trên dữ liệu thực, cần lưu ý dữ liệu gốc là dữ liệu thực, còn nhãn bất thường dùng để chấm điểm đến từ quá trình chèn nhân tạo.}
+\end{frame}
+
+% Slide 11
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries III. Thực nghiệm và ứng dụng};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Ứng dụng trên dữ liệu bóng đá Ngoại hạng Anh};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 11/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Mục 6.6, Hình 7–9};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (36.00,97.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries 532 cầu thủ trong mùa giải 2020–2021};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (36.00,133.15) {\fontsize{3.800mm}{4.483mm}\selectfont Ngữ cảnh gồm vị trí, tuổi, số trận, số lần đá chính và số phút thi đấu. Hai biến hành vi là số};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (36.00,155.57) {\fontsize{3.800mm}{4.483mm}\selectfont bàn thắng và số kiến tạo.};
+\fill[qcad262324] (36.00,193.00) rectangle (766.00,194.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,216.30) {\fontsize{3.600mm}{4.247mm}\selectfont \bfseries Cầu thủ};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (257.00,216.30) {\fontsize{3.600mm}{4.247mm}\selectfont \bfseries Bàn thắng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (369.00,216.30) {\fontsize{3.600mm}{4.247mm}\selectfont \bfseries Kiến tạo};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (472.00,216.30) {\fontsize{3.600mm}{4.247mm}\selectfont \bfseries Đánh giá của QCAD};
+\fill[qcad262324] (36.00,230.00) rectangle (766.00,231.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,253.30) {\fontsize{3.600mm}{4.247mm}\selectfont Matheus Pereira};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (257.00,253.30) {\fontsize{3.600mm}{4.247mm}\selectfont 11};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (369.00,253.30) {\fontsize{3.600mm}{4.247mm}\selectfont 6};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (472.00,253.30) {\fontsize{3.600mm}{4.247mm}\selectfont Bất thường trong ngữ cảnh};
+\fill[qcad262324] (36.00,269.00) rectangle (766.00,270.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (43.00,292.30) {\fontsize{3.600mm}{4.247mm}\selectfont Patrick Bamford};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (257.00,292.30) {\fontsize{3.600mm}{4.247mm}\selectfont 17};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (369.00,292.30) {\fontsize{3.600mm}{4.247mm}\selectfont 7};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (472.00,292.30) {\fontsize{3.600mm}{4.247mm}\selectfont Bình thường trong ngữ cảnh};
+\fill[qcad262324] (36.00,308.00) rectangle (766.00,309.00);
+\fill[qcadF8E9EB,rounded corners=1.4mm] (30.00,334.00) rectangle (770.00,396.00);
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (46.00,360.30) {\fontsize{3.600mm}{4.247mm}\selectfont Pereira ghi ít bàn hơn Bamford, nhưng 11 bàn của anh lại hiếm hơn khi so với những cầu thủ có};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (46.00,381.53) {\fontsize{3.600mm}{4.247mm}\selectfont ngữ cảnh tương tự.};
+\end{scope}
+\end{tikzpicture}
+\note{Pereira có ít bàn thắng và kiến tạo hơn Bamford, nhưng QCAD cho Pereira điểm bất thường cao hơn. Hai cầu thủ được đánh giá trong các nhóm tham chiếu khác nhau. Ví dụ này cho thấy điểm QCAD đo độ hiếm của thành tích so với những cầu thủ tương tự. Có thể dùng Hình 7 để trình bày hai trường hợp này.}
+\end{frame}
+
+% Slide 12
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=0.2mm,y=-0.2mm]
+\begin{scope}[shift={(current page.north west)}]
+\fill[qcadFAFAF9] (0.00,0.00) rectangle (800.00,450.00);
+\fill[qcadF8E9EB] (0.00,0.00) rectangle (800.00,16.00);
+\node[anchor=base west,inner sep=0pt,text=qcad86131D] at (34.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries IV. Kết luận};
+\node[anchor=base east,inner sep=0pt,text=qcad86131D] at (765.00,11.05) {\fontsize{2.600mm}{3.067mm}\selectfont \bfseries BÁO CÁO BÀI BÁO / QCAD};
+\fill[qcadB61924] (0.00,16.00) rectangle (800.00,57.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (34.00,45.39) {\fontsize{4.798mm}{5.663mm}\selectfont \bfseries Đóng góp và hạn chế của QCAD};
+\fill[qcadB61924] (0.00,433.00) rectangle (800.00,450.00);
+\fill[qcad86131D] (0.00,433.00) rectangle (184.00,450.00);
+\fill[qcad9C1621] (184.00,433.00) rectangle (696.00,450.00);
+\node[anchor=base west,inner sep=0pt,text=qcadFFFFFF] at (17.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries BÁO CÁO BÀI BÁO};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (440.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont PHÁT HIỆN BẤT THƯỜNG THEO NGỮ CẢNH};
+\node[anchor=base,inner sep=0pt,text=qcadFFFFFF] at (747.00,444.19) {\fontsize{2.398mm}{2.832mm}\selectfont \bfseries 12/12};
+\node[anchor=base east,inner sep=0pt,text=qcad625E60] at (766.00,426.19) {\fontsize{2.398mm}{2.832mm}\selectfont Mục 7, Kết luận};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (38.00,103.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Đóng góp};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,134.00) {\fontsize{4.000mm}{4.718mm}\selectfont Ước lượng phân phối hành vi theo ngữ};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,157.59) {\fontsize{4.000mm}{4.718mm}\selectfont cảnh để phát hiện các giá trị hiếm trong};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,181.18) {\fontsize{4.000mm}{4.718mm}\selectfont nhóm tham chiếu.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (412.00,103.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Khả năng giải thích};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (412.00,134.00) {\fontsize{4.000mm}{4.718mm}\selectfont Truy điểm tổng về từng biến. Dùng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (412.00,157.59) {\fontsize{4.000mm}{4.718mm}\selectfont beanplot để thấy giá trị lệch về phía cao};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (412.00,181.18) {\fontsize{4.000mm}{4.718mm}\selectfont hay thấp.};
+\fill[qcadC8BFC0] (37.00,222.00) rectangle (763.00,223.00);
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (38.00,267.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Phạm vi áp dụng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,298.00) {\fontsize{4.000mm}{4.718mm}\selectfont Dữ liệu bảng tĩnh, biến hành vi dạng số.};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,321.59) {\fontsize{4.000mm}{4.718mm}\selectfont Người phân tích cần xác định trước các};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (38.00,345.18) {\fontsize{4.000mm}{4.718mm}\selectfont biến ngữ cảnh.};
+\node[anchor=base west,inner sep=0pt,text=qcadB61924] at (412.00,267.15) {\fontsize{3.800mm}{4.483mm}\selectfont \bfseries Hướng mở rộng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (412.00,298.00) {\fontsize{4.000mm}{4.718mm}\selectfont Tác giả đề xuất nghiên cứu phát hiện bất};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (412.00,321.59) {\fontsize{4.000mm}{4.718mm}\selectfont thường theo ngữ cảnh trên dữ liệu dạng};
+\node[anchor=base west,inner sep=0pt,text=qcad262324] at (412.00,345.18) {\fontsize{4.000mm}{4.718mm}\selectfont luồng.};
+\end{scope}
+\end{tikzpicture}
+\note{Kết quả cuối cùng của QCAD gồm thứ hạng bất thường, nhóm tham chiếu và mức đóng góp của từng biến. Với mỗi quan sát bị gắn cờ, người phân tích có thể kiểm tra ngay nó được so với ai và giá trị nào đã đẩy điểm lên cao.}
+\end{frame}
+
+\end{document}
